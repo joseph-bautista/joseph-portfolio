@@ -4,3 +4,4 @@ dist
 .claude/*
 !.claude/skills/
 *.local
+.env
