@@ -1,10 +1,12 @@
 services:
   web:
-    # IMAGE and IMAGE_TAG are exported by the deploy workflow.
-    image: ${IMAGE:?IMAGE is not set}:${IMAGE_TAG:?IMAGE_TAG is not set}
+    # The deploy workflow exports IMAGE and IMAGE_TAG to run the GHCR image.
+    # Without them, `docker compose up --build -d` builds from this checkout.
+    build: .
+    image: ${IMAGE:-joseph-portfolio}:${IMAGE_TAG:-local}
 
     ports:
-      - "3000:8080"
+      - "${APP_PORT:-3001}:8080"
 
     read_only: true
     tmpfs:

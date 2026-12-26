@@ -109,5 +109,5 @@ jobs:
             echo "$GHCR_TOKEN" | sudo docker login ghcr.io -u "$GHCR_USER" --password-stdin
             export IMAGE IMAGE_TAG
             sudo IMAGE="$IMAGE" IMAGE_TAG="$IMAGE_TAG" docker compose pull
-            sudo IMAGE="$IMAGE" IMAGE_TAG="$IMAGE_TAG" docker compose up -d --remove-orphans
+            sudo IMAGE="$IMAGE" IMAGE_TAG="$IMAGE_TAG" docker compose up -d --no-build --remove-orphans
             sudo docker image prune -f

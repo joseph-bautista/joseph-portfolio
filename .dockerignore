@@ -9,3 +9,4 @@ dist-server
 Dockerfile
 docker-compose.yml
 .dockerignore
+.env
